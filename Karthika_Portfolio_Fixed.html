@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="L. Karthika — CSE Student, GIS Enthusiast, Future Software Engineer"/>
+<title>L. Karthika | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --gold:#D4A017;--gold-l:#F5C842;--gold-d:#9A7210;
+  --gold-glow:rgba(212,160,23,0.18);--gold-bg:rgba(212,160,23,0.07);--gold-b:rgba(212,160,23,0.25);
+  --bg:#080809;--bg2:#0f0f11;--bg3:#161619;--bg4:#1e1e22;
+  --surf:rgba(255,255,255,0.04);--surf2:rgba(255,255,255,0.07);
+  --bdr:rgba(255,255,255,0.08);--bdr2:rgba(255,255,255,0.13);
+  --txt:#EAE3D2;--muted:#8A7E68;--dim:#4A4438;
+  --r:12px;--r2:20px;--r3:50px;
+  --t:0.28s cubic-bezier(.4,0,.2,1);
+  --sgold:0 0 36px rgba(212,160,23,0.15);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{text-decoration:none;color:inherit}ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:99px}
+.gold{color:var(--gold)}.mono{font-family:'JetBrains Mono',monospace}
+
+/* PARTICLES */
+#pcv{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* GLASS */
+.glass{background:var(--surf);border:1px solid var(--bdr);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:var(--r);transition:var(--t)}
+.glass:hover{border-color:var(--gold-b);box-shadow:var(--sgold)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:var(--r3);font-size:.88rem;font-weight:600;transition:var(--t);cursor:pointer;white-space:nowrap;border:none;font-family:inherit}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#080809;box-shadow:0 4px 20px rgba(212,160,23,.3)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,160,23,.45)}
+.btn-outline{border:1.5px solid var(--gold-b)!important;color:var(--gold);background:var(--gold-bg)}
+.btn-outline:hover{background:rgba(212,160,23,.14);transform:translateY(-2px)}
+.btn-li{background:#0A66C2;color:#fff;box-shadow:0 4px 18px rgba(10,102,194,.3);display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:var(--r3);font-weight:600;transition:var(--t);font-size:.88rem;border:none;font-family:inherit}
+.btn-li:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(10,102,194,.45)}
+.btn-sm{padding:8px 16px!important;font-size:.8rem!important}
+
+/* EDIT FAB */
+#efab{position:fixed;bottom:76px;right:24px;z-index:900;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#080809;padding:10px 20px;border-radius:var(--r3);display:flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;box-shadow:0 4px 20px rgba(212,160,23,.4);cursor:pointer;transition:var(--t);border:none;font-family:inherit}
+#efab:hover{transform:translateY(-3px)}
+#efab.on{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;box-shadow:0 4px 20px rgba(192,57,43,.4)}
+
+/* EDIT BANNER */
+#ebanner{position:fixed;top:0;left:0;right:0;z-index:1100;background:linear-gradient(90deg,var(--gold),var(--gold-l));color:#080809;padding:10px 20px;display:none;align-items:center;gap:12px;font-weight:600;font-size:.85rem;flex-wrap:wrap}
+#ebanner.on{display:flex}
+.eb-btn{padding:6px 16px;border-radius:var(--r3);font-weight:700;font-size:.8rem;cursor:pointer;border:none;font-family:inherit}
+#esave{background:#080809;color:var(--gold);margin-left:auto}
+#eexit{background:rgba(0,0,0,.2);color:#080809}
+
+/* ADD BUTTON */
+.add-row{display:none;margin-bottom:20px}
+body.emode .add-row{display:flex;gap:10px;flex-wrap:wrap}
+.abtn{display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:var(--r3);border:1.5px dashed var(--gold-b);color:var(--gold);font-size:.83rem;font-weight:600;background:var(--gold-bg);cursor:pointer;transition:var(--t);font-family:inherit}
+.abtn:hover{background:rgba(212,160,23,.14);border-style:solid}
+
+/* ITEM CONTROLS */
+.ictrl{position:absolute;top:10px;right:10px;display:none;gap:6px;z-index:20}
+body.emode .ictrl{display:flex}
+.icb{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;cursor:pointer;transition:var(--t);border:none;font-family:inherit}
+.ice{background:var(--gold-bg);border:1px solid var(--gold-b);color:var(--gold)}
+.icd{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.25);color:#e74c3c}
+.icb:hover{transform:scale(1.15)}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;background:rgba(8,8,9,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);transition:var(--t)}
+#navbar.sc{background:rgba(8,8,9,.97)}
+.nlogo{display:flex;align-items:center;gap:10px}
+.nav-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold-l));color:#080809;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0}
+.nname{font-size:.95rem;font-weight:700}
+.nlinks{display:flex;gap:2px}
+.nlinks a{padding:5px 11px;font-size:.8rem;font-weight:500;color:var(--muted);border-radius:var(--r);transition:var(--t)}
+.nlinks a:hover,.nlinks a.act{color:var(--gold);background:var(--gold-bg)}
+.ntog{display:none;flex-direction:column;gap:5px;padding:6px;background:none;border:none;cursor:pointer}
+.ntog span{display:block;width:22px;height:2px;background:var(--txt);border-radius:99px;transition:var(--t)}
+.ntog.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ntog.on span:nth-child(2){opacity:0}
+.ntog.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* SECTIONS */
+.sec{position:relative;z-index:1;padding:100px 0 70px}
+.con{max-width:1160px;margin:0 auto;padding:0 5%}
+.slbl{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.stit{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.15;margin-bottom:14px;letter-spacing:-.02em}
+.ssub{color:var(--muted);font-size:.93rem;margin-bottom:40px;max-width:520px}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 5% 60px;position:relative;z-index:1}
+.h-inner{max-width:1100px;width:100%;margin:0 auto;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:64px}
+.h-av-wrap{position:relative;width:210px;height:210px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.h-av{width:164px;height:164px;border-radius:50%;background:linear-gradient(135deg,#6b4c0e,var(--gold),var(--gold-l));color:#080809;font-size:3rem;font-weight:900;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;letter-spacing:-.04em;box-shadow:0 0 60px rgba(212,160,23,.4)}
+.ar{position:absolute;border-radius:50%;border:1.5px solid;animation:spin linear infinite}
+.ar1{width:184px;height:184px;border-color:rgba(212,160,23,.35);animation-duration:10s}
+.ar2{width:200px;height:200px;border-color:rgba(212,160,23,.18);animation-duration:16s;animation-direction:reverse}
+.ar3{width:214px;height:214px;border-color:rgba(212,160,23,.08);animation-duration:24s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.h-status{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--gold-b);border-radius:var(--r3);padding:5px 14px;font-size:.7rem;font-weight:600;color:var(--gold);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.h-status i{color:#2ecc71;font-size:.5rem}
+.h-eye{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.h-name{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.06;margin-bottom:12px;letter-spacing:-.03em}
+.h-role{font-size:1rem;color:var(--muted);margin-bottom:14px;font-weight:500;min-height:1.7em}
+#typ{color:var(--gold-l)}.cur{color:var(--gold);animation:blink .8s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.h-bio{color:var(--muted);font-size:.92rem;line-height:1.8;max-width:500px;margin-bottom:20px}
+.h-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{padding:5px 13px;background:var(--bg3);border:1px solid var(--bdr2);border-radius:var(--r3);font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:5px}
+.pill i{color:var(--gold);font-size:.68rem}
+.h-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.h-soc{display:flex;gap:10px}
+.si{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--bdr2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.88rem;transition:var(--t)}
+.si:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-bg);transform:translateY(-3px)}
+.scroll-c{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--dim);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.scm{width:20px;height:34px;border:2px solid var(--bdr2);border-radius:12px;display:flex;align-items:flex-start;justify-content:center;padding-top:5px}
+.scw{width:3px;height:7px;background:var(--gold);border-radius:99px;animation:scr 2s ease-in-out infinite}
+@keyframes scr{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(10px);opacity:1}}
+
+/* ABOUT */
+.ab-grid{display:grid;grid-template-columns:270px 1fr;gap:36px;align-items:start}
+.ab-card{padding:26px;text-align:center}
+.ab-av{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold-l));color:#080809;font-size:1.4rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.ab-card h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.ab-sub{font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.ab-div{height:1px;background:var(--bdr);margin:12px 0}
+.ab-row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.82rem;color:var(--muted);text-align:left}
+.ab-row i{color:var(--gold);width:15px;text-align:center;font-size:.78rem}
+.ab-p{font-size:.91rem;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.obj-box{display:flex;gap:13px;padding:16px;margin:18px 0;align-items:flex-start}
+.obj-ic{width:34px;height:34px;background:var(--gold-bg);border:1px solid var(--gold-b);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.85rem;flex-shrink:0}
+.obj-box h4{font-size:.82rem;color:var(--gold);margin-bottom:4px;font-weight:600}
+.obj-box p{font-size:.82rem;color:var(--muted);line-height:1.7}
+.itags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.itag{padding:4px 12px;border-radius:var(--r3);border:1px solid var(--gold-b);font-size:.75rem;color:var(--gold);background:var(--gold-bg);font-weight:500}
+
+/* SKILLS */
+.stabs{display:flex;gap:4px;margin-bottom:28px;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r3);padding:4px;width:fit-content}
+.stab{padding:7px 20px;border-radius:var(--r3);font-size:.83rem;font-weight:500;color:var(--muted);transition:var(--t);cursor:pointer;border:none;font-family:inherit;background:none}
+.stab.on{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#080809;font-weight:700}
+.spanel{display:none}.spanel.on{display:block}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:13px}
+.sk-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:17px;transition:var(--t);position:relative}
+.sk-card:hover{border-color:var(--gold-b);transform:translateY(-3px);box-shadow:var(--sgold)}
+.sk-em{font-size:1.4rem;margin-bottom:7px}
+.sk-nm{font-weight:600;font-size:.86rem;margin-bottom:9px}
+.sk-bg{height:4px;background:var(--bdr2);border-radius:99px;overflow:hidden}
+.sk-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));width:0;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.sk-pct{font-size:.68rem;color:var(--gold);margin-top:4px;font-family:'JetBrains Mono',monospace;text-align:right}
+.sf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}
+.sf-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:17px;display:flex;align-items:center;gap:13px;transition:var(--t);position:relative}
+.sf-card:hover{border-color:var(--gold-b);box-shadow:var(--sgold)}
+.sf-ic{width:42px;height:42px;border-radius:10px;background:var(--gold-bg);border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;flex-shrink:0}
+.sf-nm{font-weight:600;font-size:.88rem}.sf-ds{font-size:.76rem;color:var(--muted);margin-top:2px}
+
+/* EDUCATION */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.tli{position:relative;margin-bottom:32px;transition:all .5s ease}
+.tl-dot{position:absolute;left:-30px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2.5px solid var(--bg);box-shadow:0 0 0 2px var(--gold-d),0 0 12px rgba(212,160,23,.4)}
+.tl-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:18px 22px;transition:var(--t);position:relative}
+.tl-card:hover{border-color:var(--gold-b);box-shadow:var(--sgold)}
+.tl-yr{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.tl-sc{font-size:.98rem;font-weight:700;margin-bottom:2px}
+.tl-dg{font-size:.83rem;color:var(--muted)}
+.tl-loc{font-size:.76rem;color:var(--dim);margin-top:2px}
+.tl-bdg{display:inline-block;margin-top:7px;background:var(--gold-bg);border:1px solid var(--gold-b);color:var(--gold);border-radius:var(--r3);padding:3px 11px;font-size:.7rem;font-weight:600;font-family:'JetBrains Mono',monospace}
+
+/* PROJECTS */
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.pj-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r2);overflow:hidden;transition:var(--t);position:relative}
+.pj-card:hover{border-color:var(--gold-b);transform:translateY(-5px);box-shadow:var(--sgold)}
+.pj-th{width:100%;height:150px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative;overflow:hidden}
+.pj-th::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--bg3))}
+.pj-bd{padding:16px}
+.pj-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px}
+.tc{padding:2px 8px;background:var(--bg4);border:1px solid var(--bdr2);border-radius:var(--r3);font-size:.66rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.pj-nm{font-size:.95rem;font-weight:700;margin-bottom:6px;line-height:1.35}
+.pj-ds{font-size:.81rem;color:var(--muted);line-height:1.65;margin-bottom:13px}
+.pj-lk{display:flex;gap:7px}
+.pl{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:600;color:var(--gold);border:1px solid var(--gold-b);border-radius:var(--r3);padding:5px 11px;transition:var(--t)}
+.pl:hover{background:var(--gold-bg)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:16px}
+.ex-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;transition:var(--t);position:relative}
+.ex-card:hover{border-color:var(--gold-b);box-shadow:var(--sgold)}
+.ex-lg{width:52px;height:52px;border-radius:11px;background:var(--gold-bg);border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.3rem;flex-shrink:0}
+.ex-co{font-size:.98rem;font-weight:700;margin-bottom:2px}
+.ex-rl{font-size:.83rem;color:var(--gold);font-weight:500;margin-bottom:2px}
+.ex-dr{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--dim);margin-bottom:9px}
+.ex-ds{font-size:.86rem;color:var(--muted);line-height:1.7;margin-bottom:9px}
+
+/* CERTS */
+.ce-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ce-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:17px;display:flex;gap:13px;align-items:flex-start;transition:var(--t);position:relative}
+.ce-card:hover{border-color:var(--gold-b);box-shadow:var(--sgold)}
+.ce-ic{width:38px;height:38px;border-radius:9px;background:var(--gold-bg);border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.9rem;flex-shrink:0}
+.ce-nm{font-weight:600;font-size:.86rem;margin-bottom:3px;line-height:1.35}
+.ce-is{font-size:.76rem;color:var(--muted)}
+.ce-dt{font-size:.68rem;color:var(--dim);margin-top:2px;font-family:'JetBrains Mono',monospace}
+.ce-lk{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:.72rem;color:var(--gold);font-weight:600}
+
+/* ACHIEVEMENTS */
+.ctr-row{display:flex;flex-wrap:wrap;justify-content:center;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r2);overflow:hidden;margin-bottom:40px}
+.ctr-it{flex:1;min-width:140px;text-align:center;padding:26px 18px;border-right:1px solid var(--bdr)}
+.ctr-it:last-child{border-right:none}
+.ctr-n{font-size:2.5rem;font-weight:900;color:var(--gold);display:block;line-height:1}
+.ctr-l{font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;display:block}
+.ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ac-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;transition:var(--t);position:relative}
+.ac-card:hover{border-color:var(--gold-b);box-shadow:var(--sgold)}
+.ac-ic{width:42px;height:42px;border-radius:11px;background:var(--gold-bg);border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;margin-bottom:11px}
+.ac-ti{font-weight:700;font-size:.9rem;margin-bottom:5px;line-height:1.35}
+.ac-ds{font-size:.8rem;color:var(--muted);line-height:1.65}
+.ac-yr{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--gold);margin-top:7px;display:block}
+
+/* RESUME */
+
+/* GITHUB */
+.gh-wrap{display:flex;flex-direction:column;gap:22px}
+.gh-pc{padding:26px;display:flex;align-items:center;gap:22px}
+.gh-av{width:64px;height:64px;border-radius:50%;background:var(--gold-bg);border:2px solid var(--gold-b);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.9rem;flex-shrink:0}
+.gh-dt h3{font-size:1.1rem;font-weight:700;margin-bottom:3px}
+.gh-dt p{font-size:.85rem;color:var(--muted);margin-bottom:11px}
+.gh-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.gchip{padding:3px 11px;background:var(--bg3);border:1px solid var(--bdr2);border-radius:var(--r3);font-size:.73rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.gchip i{color:var(--gold);font-size:.65rem}
+.gh-sg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gh-im{width:100%;border-radius:var(--r);border:1px solid var(--bdr)}
+.gh-sk{grid-column:1/-1}
+
+/* LINKEDIN */
+.li-card{overflow:hidden;max-width:740px;margin:0 auto}
+.li-ban{height:86px;background:linear-gradient(135deg,#0a1628,#0A66C2 60%,#1e3a5f)}
+.li-body{padding:0 26px 22px;display:flex;gap:22px;align-items:flex-start;margin-top:-28px}
+.li-av-w{position:relative;flex-shrink:0}
+.li-av{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold-l));color:#080809;font-size:1.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;border:4px solid var(--bg3)}
+.li-bdg{position:absolute;bottom:3px;right:3px;width:24px;height:24px;background:#0A66C2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.6rem;border:2px solid var(--bg)}
+.li-inf{padding-top:32px}
+.li-inf h3{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+.li-hl{font-size:.83rem;color:var(--muted);margin-bottom:5px;line-height:1.5}
+.li-lc{font-size:.78rem;color:var(--dim);margin-bottom:11px;display:flex;align-items:center;gap:4px}
+.li-lc i{color:var(--gold);font-size:.68rem}
+.li-tgs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px}
+.li-tgs span{padding:3px 9px;background:var(--bg3);border:1px solid var(--bdr2);border-radius:var(--r3);font-size:.7rem;color:var(--muted)}
+.li-act{display:flex;gap:9px;flex-wrap:wrap}
+.li-note{display:flex;gap:14px;align-items:flex-start;margin:0 26px 22px;padding:18px}
+.li-note strong{font-size:.9rem;display:block;margin-bottom:3px}
+.li-note p{font-size:.8rem;color:var(--muted)}
+
+/* SKILLRACK */
+.sr-wrap{display:flex;flex-direction:column;gap:22px}
+.sr-pc{padding:26px;display:flex;align-items:center;gap:22px}
+.sr-av{width:64px;height:64px;border-radius:50%;background:var(--gold-bg);border:2px solid var(--gold-b);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.9rem;flex-shrink:0}
+.sr-dt h3{font-size:1.1rem;font-weight:700;margin-bottom:3px}
+.sr-dt p{font-size:.85rem;color:var(--muted);margin-bottom:11px}
+.sr-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.srch{padding:3px 11px;background:var(--bg3);border:1px solid var(--bdr2);border-radius:var(--r3);font-size:.73rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.srch i{color:#2ecc71;font-size:.65rem}
+
+/* LEARNING */
+.lj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.lj-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;transition:var(--t);position:relative;overflow:hidden}
+.lj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l))}
+.lj-card:hover{border-color:var(--gold-b);box-shadow:var(--sgold)}
+.lj-em{font-size:1.4rem;margin-bottom:9px}
+.lj-ti{font-weight:700;font-size:.92rem;margin-bottom:5px}
+.lj-ds{font-size:.8rem;color:var(--muted);line-height:1.65}
+.lj-st{display:inline-block;margin-top:9px;padding:3px 10px;border-radius:var(--r3);font-size:.68rem;font-weight:600;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+.s-planned{background:rgba(100,100,255,.1);color:#9090ff;border:1px solid rgba(100,100,255,.2)}
+.s-inprogress{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-b)}
+.s-done{background:rgba(46,204,113,.08);color:#2ecc71;border:1px solid rgba(46,204,113,.2)}
+
+/* CONTACT */
+.ct-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+.ct-tag{font-size:.92rem;color:var(--muted);margin-bottom:22px;line-height:1.8}
+.ct-list{display:flex;flex-direction:column;gap:9px}
+.ct-item{display:flex;align-items:center;gap:13px;padding:13px 16px;transition:var(--t);color:inherit}
+.ct-item:hover{border-color:var(--gold-b);box-shadow:var(--sgold);transform:translateX(4px)}
+.ct-ii{width:34px;height:34px;border-radius:9px;background:var(--gold-bg);border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;font-size:.82rem}
+.cl{display:block;font-size:.66rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.cv{font-size:.83rem;font-weight:500}
+.cf{padding:26px}
+.cf h3{font-size:1.05rem;font-weight:700;margin-bottom:18px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:5px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.fg input,.fg textarea{width:100%;background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:10px 14px;color:var(--txt);font-family:'Inter',sans-serif;font-size:.86rem;transition:var(--t);outline:none;resize:vertical}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold-b);box-shadow:0 0 0 3px var(--gold-glow)}
+
+/* FOOTER */
+#footer{position:relative;z-index:1;border-top:1px solid var(--bdr);padding:40px 5% 26px}
+.fi{max-width:1160px;margin:0 auto;text-align:center}
+.fl{font-size:1.05rem;font-weight:800;margin-bottom:7px;font-family:'JetBrains Mono',monospace}
+.ft{font-size:.8rem;color:var(--muted);margin-bottom:18px}
+.fn{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 18px;margin-bottom:16px}
+.fn a{font-size:.8rem;color:var(--muted);transition:var(--t)}.fn a:hover{color:var(--gold)}
+.fs{display:flex;justify-content:center;gap:11px;margin-bottom:16px}
+.fs a{width:34px;height:34px;border-radius:50%;border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;transition:var(--t)}
+.fs a:hover{border-color:var(--gold);color:var(--gold)}
+.fc{font-size:.74rem;color:var(--dim)}
+#btt{position:fixed;bottom:22px;right:24px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#080809;display:flex;align-items:center;justify-content:center;font-size:.82rem;box-shadow:0 4px 18px rgba(212,160,23,.4);opacity:0;transform:translateY(20px);transition:var(--t);z-index:998;cursor:pointer;border:none}
+#btt.on{opacity:1;transform:translateY(0)}
+#btt:hover{transform:translateY(-4px)}
+
+/* MODAL */
+.mov{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+.mov.on{display:flex}
+.mbox{width:100%;max-width:500px;max-height:88vh;overflow-y:auto;border-radius:var(--r2);background:var(--bg2);border:1px solid var(--bdr2)}
+.mhd{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--bdr);position:sticky;top:0;background:var(--bg2);z-index:1}
+.mhd h3{font-size:.98rem;font-weight:700}
+.mcl{width:28px;height:28px;border-radius:50%;border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem;cursor:pointer;transition:var(--t);background:none;font-family:inherit}
+.mcl:hover{border-color:var(--gold-b);color:var(--gold)}
+.mbody{padding:22px}
+.mbody .fg{margin-bottom:13px}
+.mft{display:flex;justify-content:flex-end;gap:9px;padding:14px 22px;border-top:1px solid var(--bdr)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+select.msel{width:100%;background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:10px 14px;color:var(--txt);font-family:'Inter',sans-serif;font-size:.86rem;outline:none;cursor:pointer}
+select.msel:focus{border-color:var(--gold-b)}
+
+/* TOAST */
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(16px);background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#080809;padding:10px 22px;border-radius:var(--r3);font-size:.83rem;font-weight:700;opacity:0;transition:all .3s ease;z-index:3000;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* FADE ANIM */
+.fade{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.fade.in{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .h-inner{grid-template-columns:1fr;text-align:center;gap:28px}
+  .h-av-wrap{margin:0 auto}
+  .h-bio{margin:0 auto 18px}
+  .h-btns,.h-soc,.h-pills{justify-content:center}
+  .ab-grid{grid-template-columns:1fr}
+  .ab-card{display:none}
+  .ct-wrap{grid-template-columns:1fr}
+  .gh-sg{grid-template-columns:1fr}
+  .gh-sk{grid-column:auto}
+      .li-body{flex-direction:column;align-items:flex-start}
+  .li-inf{padding-top:0}
+}
+@media(max-width:640px){
+  .nlinks{display:none;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(8,8,9,.98);padding:14px;gap:3px;border-bottom:1px solid var(--bdr)}
+  .nlinks.on{display:flex}
+  .ntog{display:flex}
+  .pj-grid{grid-template-columns:1fr}
+  .ex-card{grid-template-columns:1fr}
+  .mrow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<canvas id="pcv"></canvas>
+
+<!-- EDIT FAB -->
+<button id="efab" onclick="toggleEdit()"><i class="fas fa-pen"></i><span>Edit Mode</span></button>
+
+<!-- EDIT BANNER -->
+<div id="ebanner">
+  <i class="fas fa-pen"></i>
+  <span>Edit Mode — Add, Edit or Delete any item · Ctrl+S to save</span>
+  <button class="eb-btn" id="esave" onclick="saveAll()"><i class="fas fa-save"></i> Save</button>
+  <button class="eb-btn" id="eexit" onclick="toggleEdit()"><i class="fas fa-times"></i> Exit</button>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nlogo">
+    <div class="nav-av">LK</div>
+    <span class="nname">Karthika</span>
+  </div>
+  <ul class="nlinks" id="nlinks">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#internship">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#github">GitHub</a></li>
+    <li><a href="#skillrack">SkillRack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="ntog" id="ntog" onclick="toggleNav()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-inner">
+    <div class="h-av-wrap">
+      <div class="h-av">LK</div>
+      <div class="ar ar1"></div><div class="ar ar2"></div><div class="ar ar3"></div>
+      <div class="h-status"><i class="fas fa-circle"></i> Open to Opportunities</div>
+    </div>
+    <div class="h-txt">
+      <div class="h-eye"><span class="mono">&lt;</span> Welcome to my portfolio <span class="mono">/&gt;</span></div>
+      <h1 class="h-name">L. <span class="gold">Karthika</span></h1>
+      <p class="h-role"><span id="typ"></span><span class="cur">|</span></p>
+      <p class="h-bio">B.E. Computer Science &amp; Engineering · National Engineering College, Kovilpatti<br/>Passionate about GIS, web development, and building software that solves real problems.</p>
+      <div class="h-pills">
+        <span class="pill"><i class="fas fa-graduation-cap"></i> CGPA 8.61</span>
+        <span class="pill"><i class="fas fa-map-marker-alt"></i> Tamil Nadu, India</span>
+        <span class="pill"><i class="fas fa-code"></i> 10+ Projects</span>
+      </div>
+      <div class="h-btns">
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
+      </div>
+      <div class="h-soc">
+        <a href="https://github.com/karthiga32007-star" target="_blank" class="si"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/karthika-l-187b98321" target="_blank" class="si"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://skillrack.com/faces/ui/profile.xhtml" target="_blank" class="si"><i class="fas fa-code"></i></a>
+        <a href="mailto:Karthiga32007@gmail.com" class="si"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-c"><div class="scm"><div class="scw"></div></div><span>Scroll</span></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="con">
+    <div class="slbl">01 — About Me</div>
+    <h2 class="stit">Who I <span class="gold">Am</span></h2>
+    <div class="ab-grid">
+      <div class="ab-card glass">
+        <div class="ab-av">LK</div>
+        <h3>L. Karthika</h3>
+        <p class="ab-sub">B.E. CSE · National Engineering College</p>
+        <div class="ab-div"></div>
+        <div class="ab-row"><i class="fas fa-map-marker-alt"></i><span>Kovilpatti, Tamil Nadu</span></div>
+        <div class="ab-row"><i class="fas fa-envelope"></i><span>Karthiga32007@gmail.com</span></div>
+        <div class="ab-row"><i class="fas fa-phone"></i><span>+91 85249 23065</span></div>
+        <div class="ab-row"><i class="fas fa-star"></i><span>CGPA: 8.61</span></div>
+        <div class="ab-row"><i class="fas fa-calendar"></i><span>2024 – 2028</span></div>
+      </div>
+      <div>
+        <p class="ab-p">Hi! I'm <strong>Karthika L</strong>, a dedicated Computer Science and Engineering student at <strong>National Engineering College, Kovilpatti</strong>. I'm passionate about building practical software solutions and exploring geospatial technologies.</p>
+        <p class="ab-p">My experience spans web development, GIS &amp; Remote Sensing, and blockchain technology. I completed an internship at <strong>Prodigy InfoTech</strong> and was a <strong>Notable Participant</strong> in the FOSSEE Geospatial Mapathon 2024.</p>
+        <div class="obj-box glass">
+          <div class="obj-ic"><i class="fas fa-bullseye"></i></div>
+          <div>
+            <h4>Career Objective</h4>
+            <p>To obtain a position in a reputed organization offering a challenging environment where I can leverage my Computer Science background to develop efficient solutions and grow as a skilled software engineer.</p>
+          </div>
+        </div>
+        <div class="itags">
+          <span class="itag">Web Development</span><span class="itag">GIS &amp; Remote Sensing</span>
+          <span class="itag">Blockchain</span><span class="itag">Data Analysis</span>
+          <span class="itag">Google Earth Engine</span><span class="itag">Software Engineering</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec">
+  <div class="con">
+    <div class="slbl">02 — Skills</div>
+    <h2 class="stit">Technical <span class="gold">Arsenal</span></h2>
+    <p class="ssub">Technologies I work with — always growing.</p>
+    <div class="stabs">
+      <button class="stab on" onclick="switchTab('tech')">Technical</button>
+      <button class="stab" onclick="switchTab('soft')">Soft Skills</button>
+    </div>
+    <div class="spanel on" id="sp-tech">
+      <div class="add-row"><button class="abtn" onclick="openModal('skill')"><i class="fas fa-plus"></i> Add Skill</button></div>
+      <div class="sk-grid" id="sk-grid"></div>
+    </div>
+    <div class="spanel" id="sp-soft">
+      <div class="add-row"><button class="abtn" onclick="openModal('soft')"><i class="fas fa-plus"></i> Add Soft Skill</button></div>
+      <div class="sf-grid" id="sf-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="sec">
+  <div class="con">
+    <div class="slbl">03 — Education</div>
+    <h2 class="stit">Education <span class="gold">Timeline</span></h2>
+    <div class="add-row"><button class="abtn" onclick="openModal('edu')"><i class="fas fa-plus"></i> Add Education</button></div>
+    <div class="tl" id="edu-tl"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="con">
+    <div class="slbl">04 — Projects</div>
+    <h2 class="stit">Featured <span class="gold">Projects</span></h2>
+    <p class="ssub">Real solutions, real technologies.</p>
+    <div class="add-row"><button class="abtn" onclick="openModal('project')"><i class="fas fa-plus"></i> Add Project</button></div>
+    <div class="pj-grid" id="pj-grid"></div>
+  </div>
+</section>
+
+<!-- INTERNSHIP -->
+<section id="internship" class="sec">
+  <div class="con">
+    <div class="slbl">05 — Experience</div>
+    <h2 class="stit">Internship &amp; <span class="gold">Experience</span></h2>
+    <div class="add-row"><button class="abtn" onclick="openModal('intern')"><i class="fas fa-plus"></i> Add Experience</button></div>
+    <div class="exp-list" id="exp-list"></div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certifications" class="sec">
+  <div class="con">
+    <div class="slbl">06 — Certifications</div>
+    <h2 class="stit">Certificates &amp; <span class="gold">Courses</span></h2>
+    <div class="add-row"><button class="abtn" onclick="openModal('cert')"><i class="fas fa-plus"></i> Add Certificate</button></div>
+    <div class="ce-grid" id="ce-grid"></div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="sec">
+  <div class="con">
+    <div class="slbl">07 — Achievements</div>
+    <h2 class="stit">Awards &amp; <span class="gold">Recognition</span></h2>
+    <div class="ctr-row" id="ctr-row"></div>
+    <div class="add-row" style="margin-top:36px"><button class="abtn" onclick="openModal('ach')"><i class="fas fa-plus"></i> Add Achievement</button></div>
+    <div class="ac-grid" id="ac-grid"></div>
+  </div>
+</section>
+
+<!-- GITHUB -->
+<section id="github" class="sec">
+  <div class="con">
+    <div class="slbl">09 — GitHub</div>
+    <h2 class="stit">GitHub <span class="gold">Profile</span></h2>
+    <div class="gh-wrap">
+      <div class="gh-pc glass">
+        <div class="gh-av"><i class="fab fa-github"></i></div>
+        <div class="gh-dt">
+          <h3>karthiga32007-star</h3>
+          <p>CSE Student · GIS Enthusiast · Building things one commit at a time</p>
+          <div class="gh-chips">
+            <span class="gchip"><i class="fas fa-map-marker-alt"></i> Tamil Nadu, India</span>
+            <span class="gchip"><i class="fas fa-university"></i> National Engineering College</span>
+          </div>
+          <a href="https://github.com/karthiga32007-star" target="_blank" class="btn btn-gold btn-sm"><i class="fab fa-github"></i> View Profile</a>
+        </div>
+      </div>
+      <div class="gh-sg">
+        <img src="https://github-readme-stats.vercel.app/api?username=karthiga32007-star&show_icons=true&theme=transparent&title_color=D4A017&icon_color=D4A017&text_color=e0d9c8&border_color=D4A01740&bg_color=ffffff08&count_private=true" alt="GitHub Stats" class="gh-im" loading="lazy"/>
+        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=karthiga32007-star&layout=compact&theme=transparent&title_color=D4A017&text_color=e0d9c8&border_color=D4A01740&bg_color=ffffff08" alt="Top Langs" class="gh-im" loading="lazy"/>
+        <img src="https://streak-stats.demolab.com?user=karthiga32007-star&theme=dark&background=ffffff08&border=D4A01740&ring=D4A017&fire=ffcc00&currStreakLabel=D4A017&sideNums=e0d9c8&sideLabels=9a8e77&dates=9a8e77" alt="Streak" class="gh-im gh-sk" loading="lazy"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINKEDIN -->
+<section id="linkedin" class="sec">
+  <div class="con">
+    <div class="slbl">10 — LinkedIn</div>
+    <h2 class="stit">Let's <span class="gold">Connect</span></h2>
+    <div class="li-card glass">
+      <div class="li-ban"></div>
+      <div class="li-body">
+        <div class="li-av-w">
+          <div class="li-av">LK</div>
+          <div class="li-bdg"><i class="fab fa-linkedin-in"></i></div>
+        </div>
+        <div class="li-inf">
+          <h3>L. Karthika</h3>
+          <p class="li-hl">B.E. CSE Student · National Engineering College · GIS Enthusiast · Future Software Engineer</p>
+          <p class="li-lc"><i class="fas fa-map-marker-alt"></i> Kovilpatti, Tamil Nadu, India</p>
+          <div class="li-tgs"><span>Web Dev</span><span>GIS</span><span>Python</span><span>Blockchain</span><span>Remote Sensing</span></div>
+          <div class="li-act">
+            <a href="https://www.linkedin.com/in/karthika-l-187b98321" target="_blank" class="btn-li"><i class="fab fa-linkedin-in"></i> Connect on LinkedIn</a>
+            <a href="https://www.linkedin.com/in/karthika-l-187b98321" target="_blank" class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View Profile</a>
+          </div>
+        </div>
+      </div>
+      <div class="li-note glass">
+        <i class="fab fa-linkedin" style="color:#0A66C2;font-size:1.3rem;flex-shrink:0"></i>
+        <div>
+          <strong>View full LinkedIn profile</strong>
+          <p>Connect with Karthika to see her full professional profile, endorsements, and activity.</p>
+          <a href="https://www.linkedin.com/in/karthika-l-187b98321" target="_blank" class="btn-li btn-sm" style="margin-top:10px;display:inline-flex"><i class="fab fa-linkedin-in"></i> Open LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLRACK -->
+<section id="skillrack" class="sec">
+  <div class="con">
+    <div class="slbl">11 — SkillRack</div>
+    <h2 class="stit">SkillRack <span class="gold">Profile</span></h2>
+    <p class="ssub">Coding practice and problem-solving on SkillRack platform.</p>
+    <div class="sr-wrap">
+      <div class="sr-pc glass">
+        <div class="sr-av"><i class="fas fa-code"></i></div>
+        <div class="sr-dt">
+          <h3>L. Karthika</h3>
+          <p>Active on SkillRack — solving coding challenges and improving algorithmic thinking</p>
+          <div class="sr-chips">
+            <span class="srch"><i class="fas fa-check-circle"></i> C Programming</span>
+            <span class="srch"><i class="fas fa-check-circle"></i> Python</span>
+            <span class="srch"><i class="fas fa-check-circle"></i> Java</span>
+            <span class="srch"><i class="fas fa-check-circle"></i> Data Structures</span>
+          </div>
+          <a href="https://skillrack.com/faces/ui/profile.xhtml" target="_blank" class="btn btn-gold btn-sm"><i class="fas fa-external-link-alt"></i> View SkillRack Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING -->
+<section id="learning" class="sec">
+  <div class="con">
+    <div class="slbl">12 — Future</div>
+    <h2 class="stit">Learning <span class="gold">Journey</span></h2>
+    <p class="ssub">Always growing — tracks skills I'm learning and planning.</p>
+    <div class="add-row"><button class="abtn" onclick="openModal('learn')"><i class="fas fa-plus"></i> Add Goal</button></div>
+    <div class="lj-grid" id="lj-grid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="con">
+    <div class="slbl">13 — Contact</div>
+    <h2 class="stit">Get In <span class="gold">Touch</span></h2>
+    <div class="ct-wrap">
+      <div>
+        <p class="ct-tag">Have a project, internship opportunity, or want to collaborate? I'd love to hear from you.</p>
+        <div class="ct-list">
+          <a href="mailto:Karthiga32007@gmail.com" class="ct-item glass"><div class="ct-ii"><i class="fas fa-envelope"></i></div><div><span class="cl">Email</span><span class="cv">Karthiga32007@gmail.com</span></div></a>
+          <a href="tel:+918524923065" class="ct-item glass"><div class="ct-ii"><i class="fas fa-phone"></i></div><div><span class="cl">Phone</span><span class="cv">+91 85249 23065</span></div></a>
+          <a href="https://www.linkedin.com/in/karthika-l-187b98321" target="_blank" class="ct-item glass"><div class="ct-ii"><i class="fab fa-linkedin-in"></i></div><div><span class="cl">LinkedIn</span><span class="cv">karthika-l-187b98321</span></div></a>
+          <a href="https://github.com/karthiga32007-star" target="_blank" class="ct-item glass"><div class="ct-ii"><i class="fab fa-github"></i></div><div><span class="cl">GitHub</span><span class="cv">karthiga32007-star</span></div></a>
+          <a href="https://skillrack.com/faces/ui/profile.xhtml" target="_blank" class="ct-item glass"><div class="ct-ii"><i class="fas fa-code"></i></div><div><span class="cl">SkillRack</span><span class="cv">View Profile</span></div></a>
+        </div>
+      </div>
+      <form class="cf glass" id="cform">
+        <h3>Send a Message</h3>
+        <div class="fg"><label>Name</label><input type="text" id="cf-n" placeholder="Your name" required/></div>
+        <div class="fg"><label>Email</label><input type="email" id="cf-e" placeholder="your@email.com" required/></div>
+        <div class="fg"><label>Subject</label><input type="text" id="cf-s" placeholder="Internship Opportunity"/></div>
+        <div class="fg"><label>Message</label><textarea id="cf-m" rows="4" placeholder="Your message..." required></textarea></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center"><i class="fas fa-paper-plane"></i> Send Message</button>
+        <p style="font-size:.72rem;color:var(--dim);text-align:center;margin-top:8px">Opens your default email client</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="fi">
+    <div class="fl"><span class="gold">&lt;</span>Karthika<span class="gold">/&gt;</span></div>
+    <p class="ft">CSE Student · GIS Enthusiast · Future Software Engineer</p>
+    <div class="fn">
+      <a href="#hero">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+      <a href="#projects">Projects</a><a href="#github">GitHub</a><a href="#skillrack">SkillRack</a><a href="#contact">Contact</a>
+    </div>
+    <div class="fs">
+      <a href="https://github.com/karthiga32007-star" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/karthika-l-187b98321" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://skillrack.com/faces/ui/profile.xhtml" target="_blank"><i class="fas fa-code"></i></a>
+      <a href="mailto:Karthiga32007@gmail.com"><i class="fas fa-envelope"></i></a>
+    </div>
+    <p class="fc">© 2025 L. Karthika · Made with <span class="gold">♥</span> in Tamil Nadu, India</p>
+  </div>
+  <button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+</footer>
+
+<!-- MODAL -->
+<div class="mov" id="mov">
+  <div class="mbox">
+    <div class="mhd">
+      <h3 id="m-title">Add Item</h3>
+      <button class="mcl" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mbody" id="m-body"></div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-gold" id="m-save"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// RESUME DATA
+// ============================================================
+
+// ============================================================
+// DEFAULT DATA
+// ============================================================
+const DEFAULTS = {
+  skills:[
+    {id:1,name:"HTML",icon:"🌐",pct:88},{id:2,name:"CSS",icon:"🎨",pct:82},
+    {id:3,name:"JavaScript",icon:"⚡",pct:75},{id:4,name:"C Programming",icon:"💻",pct:80},
+    {id:5,name:"C++",icon:"⚙️",pct:72},{id:6,name:"Python",icon:"🐍",pct:70},
+    {id:7,name:"Java",icon:"☕",pct:68},{id:8,name:"Embedded C",icon:"🔌",pct:60},
+    {id:9,name:"GIS",icon:"🗺️",pct:78},{id:10,name:"Remote Sensing",icon:"🛰️",pct:72},
+    {id:11,name:"Google Earth Engine",icon:"🌍",pct:68},{id:12,name:"QGIS",icon:"📍",pct:70},
+    {id:13,name:"Data Analysis",icon:"📊",pct:65}
+  ],
+  soft:[
+    {id:1,name:"Problem Solving",icon:"fas fa-puzzle-piece",desc:"Analytical approach to complex challenges"},
+    {id:2,name:"Teamwork",icon:"fas fa-users",desc:"Collaborative mindset in group projects"},
+    {id:3,name:"Communication",icon:"fas fa-comments",desc:"Clear and effective technical communication"},
+    {id:4,name:"Adaptability",icon:"fas fa-sync-alt",desc:"Quick learner across new technologies"},
+    {id:5,name:"Leadership",icon:"fas fa-star",desc:"Guiding teams toward shared goals"},
+    {id:6,name:"Time Management",icon:"fas fa-clock",desc:"Balancing academics, projects and internships"}
+  ],
+  edu:[
+    {id:1,year:"2024 – 2028",school:"National Engineering College",degree:"B.E. Computer Science & Engineering",loc:"Kovilpatti, Tamil Nadu",badge:"CGPA: 8.61"},
+    {id:2,year:"2022 – 2024",school:"Higher Secondary Education",degree:"Class XII — Science Stream",loc:"Tamil Nadu",badge:"Add your % here"},
+    {id:3,year:"Up to 2022",school:"School Education",degree:"Class X — SSLC",loc:"Tamil Nadu",badge:"Add your % here"}
+  ],
+  projects:[
+    {id:1,name:"Blockchain-based Certificate Verification System",desc:"Decentralized system to issue and verify academic certificates using blockchain, preventing fraud and enabling instant verification.",tech:"Blockchain,HTML,CSS,JavaScript",icon:"🔗",gh:"https://github.com/karthiga32007-star",demo:""},
+    {id:2,name:"MedChain — Patient-Controlled Medical Record System",desc:"Patient-controlled interoperable medical record system for affordable healthcare using blockchain.",tech:"Blockchain,HTML,CSS,JavaScript",icon:"🏥",gh:"https://github.com/karthiga32007-star",demo:""},
+    {id:3,name:"Geospatial Mapathon — Tirunelveli Road Damage",desc:"Remote sensing analysis of road damage using satellite imagery and GIS. Notable Participant in FOSSEE Geospatial Mapathon 2024.",tech:"QGIS,Remote Sensing,Google Earth Engine",icon:"🛰️",gh:"https://github.com/karthiga32007-star",demo:""},
+    {id:4,name:"Student Internship Progress Management System",desc:"Web-based system to track and manage student internship progress and performance for colleges.",tech:"HTML,CSS,JavaScript",icon:"📋",gh:"https://github.com/karthiga32007-star",demo:""},
+    {id:5,name:"Smart Parking Management System",desc:"Intelligent parking slot system showing real-time availability with booking functionality.",tech:"HTML,CSS,JavaScript",icon:"🅿️",gh:"https://github.com/karthiga32007-star",demo:""},
+    {id:6,name:"Portfolio Weather App",desc:"Real-time weather application with location search and 7-day forecast using weather APIs.",tech:"HTML,CSS,JavaScript,API",icon:"🌤️",gh:"https://github.com/karthiga32007-star",demo:""},
+    {id:7,name:"Online Quiz Application",desc:"Interactive quiz platform with timer, score tracking, multiple categories and leaderboard.",tech:"HTML,CSS,JavaScript",icon:"📝",gh:"https://github.com/karthiga32007-star",demo:""},
+    {id:8,name:"Stopwatch Website",desc:"Fully functional stopwatch with start, stop, lap, and reset features.",tech:"HTML,CSS,JavaScript",icon:"⏱️",gh:"https://github.com/karthiga32007-star",demo:""},
+    {id:9,name:"Tic Tac Toe Game",desc:"Classic two-player Tic Tac Toe with win detection, draw detection and restart.",tech:"HTML,CSS,JavaScript",icon:"⭕",gh:"https://github.com/karthiga32007-star",demo:""},
+    {id:10,name:"Responsive Landing Page",desc:"A fully responsive modern landing page built with HTML and CSS.",tech:"HTML,CSS",icon:"📄",gh:"https://github.com/karthiga32007-star",demo:""}
+  ],
+  intern:[
+    {id:1,company:"Prodigy InfoTech",role:"Web Development Intern",dur:"2024 — Completed",desc:"Completed a hands-on internship focused on web development. Built responsive web pages and delivered multiple mini-projects using HTML, CSS and JavaScript.",tech:"HTML,CSS,JavaScript",icon:"fas fa-laptop-code",cert:""},
+    {id:2,company:"FOSSEE Geospatial Mapathon",role:"Notable Participant",dur:"2024",desc:"Recognized as Notable Participant. Analyzed road damage in Tirunelveli using remote sensing and GIS tools.",tech:"QGIS,Remote Sensing,GIS",icon:"fas fa-map",cert:""}
+  ],
+  cert:[
+    {id:1,name:"Prodigy InfoTech Internship Certificate",issuer:"Prodigy InfoTech",date:"2024",icon:"fas fa-certificate",link:""},
+    {id:2,name:"FOSSEE Geospatial Mapathon — Notable Participant",issuer:"FOSSEE, IIT Bombay",date:"2024",icon:"fas fa-award",link:""},
+    {id:3,name:"NPTEL Course (Add course name)",issuer:"NPTEL",date:"---",icon:"fas fa-graduation-cap",link:""}
+  ],
+  ach:[
+    {id:1,icon:"fas fa-trophy",title:"Notable Participant — FOSSEE Geospatial Mapathon",desc:"Recognized by IIT Bombay for GIS-based road damage analysis.",year:"2024"},
+    {id:2,icon:"fas fa-briefcase",title:"Internship Completion — Prodigy InfoTech",desc:"Successfully completed web development internship delivering multiple projects.",year:"2024"},
+    {id:3,icon:"fas fa-star",title:"CGPA 8.61 — National Engineering College",desc:"Maintaining strong academic record in B.E. Computer Science & Engineering.",year:"2024–2028"}
+  ],
+  learn:[
+    {id:1,icon:"🤖",title:"Machine Learning",desc:"Exploring ML fundamentals, scikit-learn, and real-world datasets.",status:"planned"},
+    {id:2,icon:"☁️",title:"Cloud Computing (AWS)",desc:"Learning AWS fundamentals and cloud deployment.",status:"planned"},
+    {id:3,icon:"⚛️",title:"React.js",desc:"Building dynamic UIs with React, hooks and components.",status:"inprogress"},
+    {id:4,icon:"🗄️",title:"Database (SQL & NoSQL)",desc:"MySQL, MongoDB and database design.",status:"inprogress"},
+    {id:5,icon:"🛰️",title:"Advanced GIS",desc:"Deep-dive into satellite imagery and spatial data.",status:"inprogress"},
+    {id:6,icon:"🔗",title:"Blockchain Development",desc:"Solidity, smart contracts and Ethereum.",status:"planned"}
+  ]
+};
+
+// ============================================================
+// DATA LAYER
+// ============================================================
+function load(){try{const s=localStorage.getItem("kp3");return s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULTS));}catch{return JSON.parse(JSON.stringify(DEFAULTS));}}
+function persist(){localStorage.setItem("kp3",JSON.stringify(D));toast("✅ Saved!");}
+function nid(arr){return arr.length?Math.max(...arr.map(x=>x.id))+1:1;}
+let D=load();
+let emode=false,mtype=null,meid=null;
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener("DOMContentLoaded",()=>{
+  initParticles();initNav();initTyping();
+  renderAll();initObs();initCtrs();
+  document.getElementById("cform").addEventListener("submit",sendMail);
+  window.addEventListener("scroll",()=>document.getElementById("btt").classList.toggle("on",scrollY>400));
+  document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.key==="s"){e.preventDefault();if(emode)persist();}});
+  document.getElementById("m-save").addEventListener("click",saveModal);
+  document.getElementById("mov").addEventListener("click",e=>{if(e.target===document.getElementById("mov"))closeModal();});
+});
+
+function renderAll(){renderSkills();renderSoft();renderEdu();renderProjects();renderIntern();renderCerts();renderAch();renderLearn();}
+
+// ============================================================
+// PARTICLES
+// ============================================================
+function initParticles(){
+  const cv=document.getElementById("pcv"),ctx=cv.getContext("2d");
+  let W,H,pts=[];
+  const rsz=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rsz();
+  window.addEventListener("resize",rsz);
+  function P(){this.reset();}
+  P.prototype.reset=function(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*1.1+.3;this.vx=(Math.random()-.5)*.25;this.vy=(Math.random()-.5)*.25;this.a=Math.random()*.4+.07;};
+  P.prototype.step=function(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();};
+  P.prototype.draw=function(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle="rgba(212,160,23,"+this.a+")";ctx.fill();};
+  for(let i=0;i<80;i++)pts.push(new P());
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.step();p.draw();});
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){ctx.beginPath();ctx.strokeStyle="rgba(212,160,23,"+(0.07*(1-d/110))+")";ctx.lineWidth=.5;ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();}
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+
+// ============================================================
+// NAVBAR
+// ============================================================
+function initNav(){
+  window.addEventListener("scroll",()=>{
+    document.getElementById("navbar").classList.toggle("sc",scrollY>40);
+    document.querySelectorAll(".nlinks a").forEach(a=>{
+      const sec=document.querySelector(a.getAttribute("href"));
+      if(sec)a.classList.toggle("act",scrollY>=sec.offsetTop-120&&scrollY<sec.offsetTop+sec.offsetHeight-120);
+    });
+  });
+}
+function toggleNav(){const t=document.getElementById("ntog"),l=document.getElementById("nlinks");t.classList.toggle("on");l.classList.toggle("on");}
+
+// ============================================================
+// TYPING
+// ============================================================
+function initTyping(){
+  const el=document.getElementById("typ");
+  const rs=["CSE Student","GIS Enthusiast","Web Developer","Future Software Engineer","Blockchain Explorer"];
+  let ri=0,ci=0,del=false;
+  (function tick(){const w=rs[ri];if(!del){el.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(tick,1900);return;}}else{el.textContent=w.slice(0,--ci);if(ci===0){del=false;ri=(ri+1)%rs.length;}}setTimeout(tick,del?52:90);})();
+}
+
+// ============================================================
+// SKILL TABS
+// ============================================================
+function switchTab(t){
+  document.querySelectorAll(".stab").forEach((b,i)=>b.classList.toggle("on",["tech","soft"][i]===t));
+  document.getElementById("sp-tech").classList.toggle("on",t==="tech");
+  document.getElementById("sp-soft").classList.toggle("on",t==="soft");
+}
+
+// ============================================================
+// RENDER FUNCTIONS
+// ============================================================
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function chips(str){return str.split(",").map(t=>`<span class="tc">${esc(t.trim())}</span>`).join("");}
+function ctrl(type,id){return `<div class="ictrl"><button class="icb ice" data-type="${type}" data-id="${id}"><i class="fas fa-pen"></i></button><button class="icb icd" data-type="${type}" data-id="${id}"><i class="fas fa-trash"></i></button></div>`;}
+
+function renderSkills(){
+  document.getElementById("sk-grid").innerHTML=D.skills.map(s=>`
+    <div class="sk-card fade">${ctrl("skill",s.id)}
+      <div class="sk-em">${esc(s.icon)}</div>
+      <div class="sk-nm">${esc(s.name)}</div>
+      <div class="sk-bg"><div class="sk-fill" data-p="${s.pct}"></div></div>
+      <div class="sk-pct">${s.pct}%</div>
+    </div>`).join("");reObs();
+}
+function renderSoft(){
+  document.getElementById("sf-grid").innerHTML=D.soft.map(s=>`
+    <div class="sf-card fade">${ctrl("soft",s.id)}
+      <div class="sf-ic"><i class="${esc(s.icon)}"></i></div>
+      <div><div class="sf-nm">${esc(s.name)}</div><div class="sf-ds">${esc(s.desc)}</div></div>
+    </div>`).join("");reObs();
+}
+function renderEdu(){
+  document.getElementById("edu-tl").innerHTML=D.edu.map(e=>`
+    <div class="tli fade"><div class="tl-dot"></div>
+      <div class="tl-card">${ctrl("edu",e.id)}
+        <div class="tl-yr">${esc(e.year)}</div>
+        <div class="tl-sc">${esc(e.school)}</div>
+        <div class="tl-dg">${esc(e.degree)}</div>
+        <div class="tl-loc">${esc(e.loc)}</div>
+        <span class="tl-bdg">${esc(e.badge)}</span>
+      </div>
+    </div>`).join("");reObs();
+}
+function renderProjects(){
+  document.getElementById("pj-grid").innerHTML=D.projects.map(p=>`
+    <div class="pj-card fade">${ctrl("project",p.id)}
+      <div class="pj-th"><span style="position:relative;z-index:1">${esc(p.icon)}</span></div>
+      <div class="pj-bd">
+        <div class="pj-chips">${chips(p.tech)}</div>
+        <div class="pj-nm">${esc(p.name)}</div>
+        <div class="pj-ds">${esc(p.desc)}</div>
+        <div class="pj-lk">
+          ${p.gh?`<a href="${esc(p.gh)}" target="_blank" class="pl"><i class="fab fa-github"></i> Code</a>`:""}
+          ${p.demo?`<a href="${esc(p.demo)}" target="_blank" class="pl"><i class="fas fa-external-link-alt"></i> Live</a>`:""}
+        </div>
+      </div>
+    </div>`).join("");reObs();
+}
+function renderIntern(){
+  document.getElementById("exp-list").innerHTML=D.intern.map(x=>`
+    <div class="ex-card glass fade">${ctrl("intern",x.id)}
+      <div class="ex-lg"><i class="${esc(x.icon)}"></i></div>
+      <div>
+        <div class="ex-co">${esc(x.company)}</div>
+        <div class="ex-rl">${esc(x.role)}</div>
+        <div class="ex-dr"><i class="fas fa-calendar-alt" style="margin-right:5px"></i>${esc(x.dur)}</div>
+        <div class="ex-ds">${esc(x.desc)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">${chips(x.tech)}</div>
+        ${x.cert?`<a href="${esc(x.cert)}" target="_blank" class="pl" style="margin-top:10px;display:inline-flex"><i class="fas fa-certificate"></i> Certificate</a>`:""}
+      </div>
+    </div>`).join("");reObs();
+}
+function renderCerts(){
+  document.getElementById("ce-grid").innerHTML=D.cert.map(c=>`
+    <div class="ce-card fade">${ctrl("cert",c.id)}
+      <div class="ce-ic"><i class="${esc(c.icon)}"></i></div>
+      <div>
+        <div class="ce-nm">${esc(c.name)}</div>
+        <div class="ce-is">${esc(c.issuer)}</div>
+        <div class="ce-dt">${esc(c.date)}</div>
+        ${c.link?`<a href="${esc(c.link)}" target="_blank" class="ce-lk"><i class="fas fa-external-link-alt"></i> View</a>`:""}
+      </div>
+    </div>`).join("");reObs();
+}
+function renderAch(){
+  const r=document.getElementById("ctr-row");
+  r.innerHTML=[
+    {n:D.projects.length,s:"+",l:"Projects"},
+    {n:"8.61",s:"",l:"CGPA"},
+    {n:D.intern.length,s:"+",l:"Internships"},
+    {n:D.cert.length,s:"+",l:"Certificates"}
+  ].map(c=>`<div class="ctr-it"><span class="ctr-n">${c.n}${c.s}</span><span class="ctr-l">${c.l}</span></div>`).join("");
+  document.getElementById("ac-grid").innerHTML=D.ach.map(a=>`
+    <div class="ac-card fade">${ctrl("ach",a.id)}
+      <div class="ac-ic"><i class="${esc(a.icon)}"></i></div>
+      <div class="ac-ti">${esc(a.title)}</div>
+      <div class="ac-ds">${esc(a.desc)}</div>
+      <span class="ac-yr">${esc(a.year)}</span>
+    </div>`).join("");reObs();
+}
+function renderLearn(){
+  const lbl={planned:"Planned",inprogress:"In Progress",done:"Completed"};
+  document.getElementById("lj-grid").innerHTML=D.learn.map(l=>`
+    <div class="lj-card fade">${ctrl("learn",l.id)}
+      <div class="lj-em">${esc(l.icon)}</div>
+      <div class="lj-ti">${esc(l.title)}</div>
+      <div class="lj-ds">${esc(l.desc)}</div>
+      <span class="lj-st s-${l.status}">${lbl[l.status]||l.status}</span>
+    </div>`).join("");reObs();
+}
+
+// ============================================================
+// EDIT MODE
+// ============================================================
+function toggleEdit(){
+  emode=!emode;
+  document.body.classList.toggle("emode",emode);
+  document.getElementById("ebanner").classList.toggle("on",emode);
+  const f=document.getElementById("efab");
+  f.classList.toggle("on",emode);
+  f.innerHTML=emode?'<i class="fas fa-times"></i><span>Exit Edit</span>':'<i class="fas fa-pen"></i><span>Edit Mode</span>';
+  toast(emode?"✏️ Edit mode ON — add, edit or delete anything!":"👁️ Edit mode OFF");
+}
+function saveAll(){persist();}
+
+// EVENT DELEGATION — edit/delete buttons
+document.addEventListener("click",function(e){
+  const eb=e.target.closest(".icb");
+  if(!eb||!emode)return;
+  const type=eb.dataset.type,id=parseInt(eb.dataset.id);
+  if(eb.classList.contains("ice"))openEditModal(type,id);
+  else if(eb.classList.contains("icd"))delItem(type,id);
+});
+
+function delItem(type,id){
+  if(!confirm("Delete this item?"))return;
+  D[type]=D[type].filter(x=>x.id!==id);
+  renderAll();toast("🗑️ Deleted");
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(type){mtype=type;meid=null;showModal("Add "+tlabel(type),buildForm(type,null));}
+function openEditModal(type,id){mtype=type;meid=id;const item=D[type].find(x=>x.id===id);showModal("Edit "+tlabel(type),buildForm(type,item));}
+function showModal(title,body){document.getElementById("m-title").textContent=title;document.getElementById("m-body").innerHTML=body;document.getElementById("mov").classList.add("on");}
+function closeModal(){document.getElementById("mov").classList.remove("on");mtype=null;meid=null;}
+
+function tlabel(t){return{skill:"Skill",soft:"Soft Skill",edu:"Education",project:"Project",intern:"Experience",cert:"Certificate",ach:"Achievement",learn:"Learning Goal"}[t]||t;}
+
+function fi(id,lbl,val,ph,tp="text"){return`<div class="fg"><label>${lbl}</label><input type="${tp}" id="mi-${id}" value="${esc(val||"")}" placeholder="${ph||""}"/></div>`;}
+function ta(id,lbl,val,ph){return`<div class="fg"><label>${lbl}</label><textarea id="mi-${id}" rows="3" placeholder="${ph||""}">${esc(val||"")}</textarea></div>`;}
+function sl(id,lbl,val,opts){return`<div class="fg"><label>${lbl}</label><select id="mi-${id}" class="msel">${opts.map(o=>`<option value="${o.v}"${val===o.v?" selected":""}>${o.l}</option>`).join("")}</select></div>`;}
+function gv(id){const e=document.getElementById("mi-"+id);return e?e.value.trim():"";}
+
+function buildForm(t,d){
+  const v=(k,df="")=>d?d[k]!=null?d[k]:df:df;
+  if(t==="skill")return`<div class="mrow">${fi("icon","Icon (emoji)",v("icon","💻"),"💻")}${fi("name","Skill Name",v("name"),"JavaScript")}</div>${fi("pct","Proficiency % (0–100)",v("pct",70),"80","number")}`;
+  if(t==="soft")return`<div class="mrow">${fi("icon","FA Icon class",v("icon","fas fa-star"),"fas fa-star")}${fi("name","Skill Name",v("name"),"Leadership")}</div>${fi("desc","Description",v("desc"),"Brief description")}`;
+  if(t==="edu")return`${fi("year","Year / Period",v("year"),"2024 – 2028")}${fi("school","Institution",v("school"),"College Name")}${fi("degree","Degree / Class",v("degree"),"B.E. CSE")}${fi("loc","Location",v("loc"),"Tamil Nadu")}${fi("badge","Badge Text",v("badge"),"CGPA: 8.61")}`;
+  if(t==="project")return`<div class="mrow">${fi("icon","Icon (emoji)",v("icon","🚀"),"🚀")}${fi("name","Project Name",v("name"),"My Project")}</div>${ta("desc","Description",v("desc"),"What does it do?")}${fi("tech","Technologies (comma separated)",v("tech"),"HTML, CSS, JS")}${fi("gh","GitHub Link",v("gh"),"https://github.com/...")}${fi("demo","Live Demo Link",v("demo"),"https://...")}`;
+  if(t==="intern")return`${fi("company","Company / Organization",v("company"),"Company Name")}${fi("role","Your Role",v("role"),"Intern")}${fi("dur","Duration",v("dur"),"Jan 2024 – Mar 2024")}${ta("desc","Description",v("desc"),"Your responsibilities")}${fi("tech","Technologies (comma separated)",v("tech"),"HTML, CSS, JS")}${fi("icon","Icon class",v("icon","fas fa-briefcase"),"fas fa-briefcase")}${fi("cert","Certificate Link",v("cert"),"https://...")}`;
+  if(t==="cert")return`${fi("name","Certificate Name",v("name"),"My Certificate")}${fi("issuer","Issued By",v("issuer"),"Organization")}${fi("date","Date / Year",v("date"),"2024")}${fi("icon","Icon class",v("icon","fas fa-certificate"),"fas fa-certificate")}${fi("link","Certificate Link",v("link"),"https://...")}`;
+  if(t==="ach")return`${fi("icon","Icon class",v("icon","fas fa-trophy"),"fas fa-trophy")}${fi("title","Achievement Title",v("title"),"Award Name")}${ta("desc","Description",v("desc"),"Describe this achievement")}${fi("year","Year",v("year"),"2024")}`;
+  if(t==="learn")return`<div class="mrow">${fi("icon","Icon (emoji)",v("icon","📚"),"📚")}${fi("title","Topic / Goal",v("title"),"Machine Learning")}</div>${ta("desc","Description",v("desc"),"What are you learning?")}${sl("status","Status",v("status","planned"),[{v:"planned",l:"📋 Planned"},{v:"inprogress",l:"⚡ In Progress"},{v:"done",l:"✅ Completed"}])}`;
+  return "";
+}
+
+function saveModal(){
+  let item={};
+  if(mtype==="skill")     item={name:gv("name"),icon:gv("icon"),pct:Math.min(100,Math.max(0,parseInt(gv("pct"))||70))};
+  else if(mtype==="soft") item={name:gv("name"),icon:gv("icon"),desc:gv("desc")};
+  else if(mtype==="edu")  item={year:gv("year"),school:gv("school"),degree:gv("degree"),loc:gv("loc"),badge:gv("badge")};
+  else if(mtype==="project") item={name:gv("name"),icon:gv("icon"),desc:gv("desc"),tech:gv("tech"),gh:gv("gh"),demo:gv("demo")};
+  else if(mtype==="intern")  item={company:gv("company"),role:gv("role"),dur:gv("dur"),desc:gv("desc"),tech:gv("tech"),icon:gv("icon"),cert:gv("cert")};
+  else if(mtype==="cert")    item={name:gv("name"),issuer:gv("issuer"),date:gv("date"),icon:gv("icon"),link:gv("link")};
+  else if(mtype==="ach")     item={icon:gv("icon"),title:gv("title"),desc:gv("desc"),year:gv("year")};
+  else if(mtype==="learn")   item={icon:gv("icon"),title:gv("title"),desc:gv("desc"),status:gv("status")};
+
+  // Validate at least one key field
+  const key=Object.values(item)[0];
+  if(!key){toast("⚠️ Please fill in at least the first field!");return;}
+
+  if(meid!=null){
+    const i=D[mtype].findIndex(x=>x.id===meid);
+    if(i>-1)D[mtype][i]={...D[mtype][i],...item};
+  } else {
+    D[mtype].push({id:nid(D[mtype]),...item});
+  }
+  persist();closeModal();renderAll();setTimeout(reObs,80);
+}
+
+// ============================================================
+// INTERSECTION OBSERVER
+// ============================================================
+let obs;
+function initObs(){
+  obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add("in");
+        e.target.querySelectorAll(".sk-fill").forEach(b=>b.style.width=b.dataset.p+"%");
+      }
+    });
+  },{threshold:0.1,rootMargin:"0px 0px -20px 0px"});
+  reObs();
+}
+function reObs(){if(obs)document.querySelectorAll(".fade").forEach(el=>{el.classList.remove("in");obs.observe(el);});}
+
+// ============================================================
+// COUNTERS
+// ============================================================
+function initCtrs(){
+  new IntersectionObserver(entries=>{
+    if(!entries[0].isIntersecting)return;
+    document.querySelectorAll(".ctr-n").forEach(el=>{
+      const t=parseFloat(el.textContent);if(isNaN(t))return;
+      let c=0;const inc=t/70,tm=setInterval(()=>{c+=inc;if(c>=t){clearInterval(tm);el.textContent=Number.isInteger(t)?Math.floor(t)+(el.nextElementSibling?"+":""):t;}else el.textContent=Math.floor(c);},18);
+    });
+  },{threshold:.5}).observe(document.getElementById("achievements"));
+}
+
+// ============================================================
+// CONTACT
+// ============================================================
+function sendMail(e){
+  e.preventDefault();
+  const n=document.getElementById("cf-n").value,em=document.getElementById("cf-e").value,
+        s=document.getElementById("cf-s").value||"Portfolio Contact",m=document.getElementById("cf-m").value;
+  window.location.href=`mailto:Karthiga32007@gmail.com?subject=${encodeURIComponent(s)}&body=${encodeURIComponent("Hi Karthika,\n\nName: "+n+"\nEmail: "+em+"\n\n"+m)}`;
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600);}
+</script>
+</body>
+</html>
